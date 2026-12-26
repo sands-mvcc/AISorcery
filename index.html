@@ -48,7 +48,7 @@ button{cursor:pointer}
 .arr{transition:transform .2s}a:hover>.arr{transform:translate(3px,-3px)}
 
 /* navigation */
-.nav{position:fixed;inset:0 0 auto;z-index:50;color:#fff;background:rgb(20 11 61/.92);transition:transform .3s}
+.nav{position:fixed;inset:0 0 auto;z-index:50;color:#fff;background:var(--night)}
 .nav .in{display:flex;align-items:center;gap:26px;min-height:68px;padding-inline:var(--gut);max-width:none}
 .brand{display:flex;align-items:center;gap:12px;margin-right:auto;font:600 19px var(--display);letter-spacing:-.04em;text-decoration:none}
 .brand img{width:42px;height:42px;border-radius:50%}
@@ -117,6 +117,35 @@ h1 span:nth-child(3){margin-left:4%}
 .facts{display:flex;flex-wrap:wrap;gap:8px 30px;margin:26px 0;padding:0;list-style:none}
 .facts b{display:block;font:600 clamp(28px,3vw,42px)/1 var(--display);letter-spacing:-.05em}
 .cls .cta{margin-top:26px}
+
+/* framework */
+#framework{background:var(--lime)}
+.flow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:32px clamp(32px,5vw,80px);align-items:start}
+.stick{position:sticky;top:92px}
+.steps{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.steps a{min-height:44px;display:grid;place-items:center;padding:8px 17px;border:2px solid var(--night);border-radius:99px;font-weight:700;text-decoration:none;transition:background .3s,color .3s}
+.steps a[aria-current]{background:var(--night);color:#fff}
+.mock{background:#fff;border-radius:26px;overflow:hidden;font-size:14px;line-height:1.35;font-weight:600}
+.mock>div{padding:13px 20px;border-top:2px dashed rgb(20 11 61/.22);opacity:.28;filter:grayscale(1);transition:opacity .5s,filter .5s,background .5s}
+.mock>div.lit{opacity:1;filter:none}
+.mock>div:first-child{border-top:0;background:var(--night);color:#fff}
+.mock .row{display:flex;flex-wrap:wrap;gap:7px;align-items:center}
+.mock b{font:600 21px/1.1 var(--display);letter-spacing:-.04em;display:block;margin-bottom:8px}
+.tag{border-radius:99px;padding:4px 11px;background:var(--c,var(--lilac))}
+.bar{display:flex;gap:3px;margin-top:10px}.bar span{flex:var(--w);background:var(--c);border-radius:7px;padding:5px 8px}
+.mock svg{display:block;width:100%;height:auto}
+.mock .two{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:center}
+.mock .opt{border:2px solid #857ba6;border-radius:9px;padding:4px 10px;margin-top:5px}
+.mock .opt.yes{background:var(--aqua);border-color:var(--night)}
+.stage{padding-bottom:clamp(40px,5vw,72px);scroll-margin-top:96px}
+.stage:last-child{padding-bottom:0}
+.stage h3{font-size:clamp(28px,3.2vw,44px)}
+.stage>p{font-size:19px;margin:10px 0 18px}
+.stage article{border-top:2px solid var(--night);padding:20px 0}
+.stage h4{font:600 19px/1.25 var(--display);letter-spacing:-.03em;margin:0 0 8px}
+.stage article a{display:inline-block;margin-top:8px;font-weight:700}
+.oer{margin-top:clamp(48px,6vw,84px);background:var(--night);color:#fff;border-radius:32px;padding:clamp(26px,3.4vw,48px);display:grid;gap:20px}
+.oer h3{font-size:clamp(28px,3.2vw,44px)}.oer .cta{margin-top:22px}
 
 /* project */
 #about{background:var(--violet);color:#fff}
@@ -223,8 +252,8 @@ footer .word{font:600 clamp(44px,14.5vw,250px)/.95 var(--display);letter-spacing
   .menu a:not(.btn){font:600 clamp(28px,8vw,44px)/1.1 var(--display);letter-spacing:-.05em}
   .menu .btn{margin-top:18px}
   .tiles{grid-template-columns:repeat(3,minmax(0,1fr))}
-  .talk,.split,.goals{grid-template-columns:minmax(0,1fr)}
-  .ticket{position:static}
+  .talk,.split,.goals,.flow{grid-template-columns:minmax(0,1fr)}
+  .ticket,.stick{position:static}
 }
 @media(max-width:820px){
   .hero .in,.head{grid-template-columns:minmax(0,1fr)}
@@ -241,6 +270,7 @@ footer .word{font:600 clamp(44px,14.5vw,250px)/.95 var(--display);letter-spacing
   .cls .body{padding:14px 24px 26px}
   .year li{grid-template-columns:minmax(0,1fr)}
 }
+@media(max-height:660px){.stick{position:static}}
 @media(max-width:520px){
   .g{grid-template-columns:minmax(0,1fr)}
   .tiles li{padding:16px;min-height:160px}.tiles b{font-size:15.5px}
@@ -259,6 +289,7 @@ footer .word{font:600 clamp(44px,14.5vw,250px)/.95 var(--display);letter-spacing
     <div class="menu" id="menu">
       <a href="#library">Library</a>
       <a href="#classes">Classes</a>
+      <a href="#framework">Framework</a>
       <a href="#about">Project</a>
       <a href="#cohort">Cohort</a>
       <a href="#resources">Resources</a>
@@ -326,6 +357,66 @@ footer .word{font:600 clamp(44px,14.5vw,250px)/.95 var(--display);letter-spacing
       <button class="chip" type="button" data-f="cyber" aria-pressed="false">I work in cybersecurity</button>
     </div>
     <div class="fan" id="fan"></div>
+  </div>
+</section>
+
+<section class="band" id="framework">
+  <div class="in">
+    <div class="head">
+      <h2>The framework behind every course</h2>
+      <p>Twelve AISorcery features help teachers build high-quality courses with AI. They work in five steps, and each step adds a layer to the finished course page.</p>
+    </div>
+    <div class="flow">
+      <div class="stick">
+        <nav class="steps" id="steps" aria-label="Framework steps"><a href="#step-plan">Plan</a><a href="#step-create">Create</a><a href="#step-practice">Practice</a><a href="#step-check">Check</a><a href="#step-publish">Publish</a></nav>
+        <div class="mock" id="mock" role="img" aria-label="Sample course page that gains a layer at each step: objectives and grading, lesson and diagram, lab and quiz, accuracy and accessibility checks, then a published address">
+          <div data-s="4"><div class="row"><span class="tag" style="--c:var(--aqua);color:var(--night)">Published</span><span>GitHub Pages, Canvas or Brightspace</span></div></div>
+          <div data-s="0"><div class="row"><span class="tag" style="--c:var(--sun)">Course objective</span><span class="tag" style="--c:var(--sky)">Program objective</span><span class="tag" style="--c:var(--pink)">Exam domain</span></div><div class="bar"><span style="--w:4;--c:var(--coral)">Labs</span><span style="--w:3;--c:var(--aqua)">Exercises</span><span style="--w:3;--c:var(--sun)">Exams</span></div></div>
+          <div data-s="1"><b>How a packet finds its way</b><svg viewBox="0 0 400 92" aria-hidden="true"><path d="M48 46H200M200 46L340 20M200 46L340 72" stroke="#140b3d" stroke-width="4"/><rect x="14" y="24" width="68" height="44" rx="9" fill="#6cc6ff"/><circle cx="200" cy="46" r="34" fill="#ffc53d"/><rect x="306" y="2" width="76" height="38" rx="9" fill="#ff6fb0"/><rect x="306" y="52" width="76" height="38" rx="9" fill="#35dcd0"/><g font-size="15" font-weight="700" text-anchor="middle" fill="#140b3d"><text x="48" y="51">Laptop</text><text x="200" y="51">Router</text><text x="344" y="26">Server</text><text x="344" y="76">Printer</text></g></svg></div>
+          <div data-s="2" class="two"><div>Which device joins two networks?<div class="opt">Switch</div><div class="opt yes">Router</div></div><div><span class="tag" style="--c:var(--coral)">Lab simulator</span><div style="margin-top:12px"><span class="tag" style="--c:var(--sky)">Review game</span></div></div></div>
+          <div data-s="3"><div class="row"><span class="tag" style="--c:var(--lime)">✓ Facts verified</span><span class="tag" style="--c:var(--lime)">✓ Accessible</span><span class="tag" style="--c:var(--lime)">✓ Light and dark</span></div></div>
+        </div>
+      </div>
+      <div>
+      <div class="stage" id="step-plan">
+        <h3>Plan</h3>
+        <p>Start from outcomes, not from a blank prompt.</p>
+        <article><h4>Automated standards and exam-blueprint alignment</h4><p>Maps course modules, lesson cards and assessments directly to certification domains (like CompTIA Network+ N10-009 or Security+ SY0-701), institutional Common Learning Objectives and weighted exam blueprints.</p></article>
+        <article><h4>Structured multi-tier learning objective scaffolding</h4><p>Helps educators generate and align Course, Program and Common Learning Objectives, so every lecture, lab and quiz ties back to measurable outcomes.</p><a href="https://sands-mvcc.github.io/MVCC/gen-course.html">Open the Course Prompt Studio <span aria-hidden="true">↗</span></a></article>
+        <article><h4>Transparent assessment and grading architecture</h4><p>Structures balanced grading breakdowns, weighting hands-on labs, formative exercises and summative exams, alongside clear student-facing milestones and key-term tags.</p><a href="https://sands-mvcc.github.io/MVCC/rubric.html">Open the rubric creator <span aria-hidden="true">↗</span></a></article>
+      </div>
+      <div class="stage" id="step-create">
+        <h3>Create</h3>
+        <p>Turn the plan into lessons, words and pictures.</p>
+        <article><h4>Custom course and exercise prompt builders</h4><p>Empowers faculty to generate structured, repeatable LLM prompts, using frameworks like CO-STAR, tailored by topic, lesson focus, activity type, color scheme and target AI platform.</p><a href="https://sands-mvcc.github.io/MVCC/costar.html">Open the CO-STAR prompt builder <span aria-hidden="true">↗</span></a></article>
+        <article><h4>AI-assisted content generation studio</h4><p>Speeds up authoring of lesson text, study guides, glossaries, lab procedures and scenario-based exercises aligned to the course’s learning objectives.</p><a href="https://sands-mvcc.github.io/MVCC/lesson-prompt-builder.html">Open the Lesson Page Studio <span aria-hidden="true">↗</span></a></article>
+        <article><h4>AI instructional graphics generation</h4><p>Produces custom educational visuals, such as network topology diagrams, OSI and encapsulation charts, subnetting tables, packet flows and rack diagrams, matched to the course’s exact vocabulary and visual palette.</p><a href="https://sands-mvcc.github.io/MVCC/graphics.html">Open the Illustrated Handout Studio <span aria-hidden="true">↗</span></a></article>
+      </div>
+      <div class="stage" id="step-practice">
+        <h3>Practice</h3>
+        <p>Give students something to do, not just read.</p>
+        <article><h4>Hands-on lab and simulation integration</h4><p>Pairs lecture content with interactive HTML5 simulators, for subnetting, CLI mode navigation, digital logic or mechanical processes, and with real-world troubleshooting capstones.</p><a href="https://sands-mvcc.github.io/MVCC/lab-prompt-builder.html">Open the Lab Page Studio <span aria-hidden="true">↗</span></a></article>
+        <article><h4>Interactive practice exam and quiz builders</h4><p>Builds customizable, timed assessments with multiple-choice, scenario-based and performance-based questions (PBQs), instant scoring, answer review and objective mapping.</p><a href="https://sands-mvcc.github.io/AI/gen-lms-testbank.html">Open the Test Bank Builder <span aria-hidden="true">↗</span></a></article>
+        <article><h4>Gamified review and cumulative prep hubs</h4><p>Provides interactive study games, such as Jeopardy-style review boards, and final review pages with reference tables, drill sheets and cumulative quizzes.</p><a href="https://sands-mvcc.github.io/AI/gen-games.html">Open the Game Blueprint Generator <span aria-hidden="true">↗</span></a></article>
+      </div>
+      <div class="stage" id="step-check">
+        <h3>Check</h3>
+        <p>Verify it before a student ever sees it.</p>
+        <article><h4>Multi-pass AI output validation</h4><p>Guides educators through step-by-step workflows to catch hallucinations, verify technical accuracy and maintain academic rigor before publishing materials to students.</p><a href="https://sands-mvcc.github.io/validation/index.html">Take the validation course <span aria-hidden="true">↗</span></a></article>
+        <article><h4>Built-in accessibility and theme toggles</h4><p>Designed for WCAG 2.1 and 2.2 AA: a clean light mode by default, accessible light and dark toggles, 4.5:1 contrast palettes (such as white, green and black or MVCC navy and orange), keyboard operability and ARIA labels.</p><a href="https://sands-mvcc.github.io/MVCC/ada-tool.html">Open the Accessibility Repair Studio <span aria-hidden="true">↗</span></a></article>
+      </div>
+      <div class="stage" id="step-publish">
+        <h3>Publish</h3>
+        <p>Put it where your students already are.</p>
+        <article><h4>Self-contained, single-file HTML5 deployment</h4><p>Generates clean, responsive HTML5 webpages with embedded CSS and vanilla JavaScript. Host them on GitHub Pages or embed them in Canvas and D2L Brightspace iframes, with no external dependencies.</p></article>
+      </div>
+        <div class="oer">
+          <h3>Zero-cost course materials for every student</h3>
+          <div><p>Institutions can build custom, high-quality Open Educational Resources (OER), including digital textbooks, lab manuals and interactive study guides. That helps eliminate expensive commercial textbook fees and makes course materials more affordable and accessible.</p>
+          <div class="cta"><a class="btn sun" href="#contact" data-topic="Classes and training" data-note="building OER courses with the AISorcery framework">Build a course with us</a></div></div>
+        </div>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -596,6 +687,15 @@ $('#find').onclick = e => { const b = e.target.closest('button'); if (!b) return
 openClass('ai101');
 function fromHash() { const c = CLASSES.find(c => location.hash === '#class-' + c.id); if (c) { filterClasses('all'); openClass(c.id); $('#class-' + c.id).scrollIntoView(); } }
 addEventListener('hashchange', fromHash); fromHash();
+
+/* ---------- framework: light up the sample page as each step scrolls by ---------- */
+const stages = $$('.stage'), wide = matchMedia('(min-width:1001px)');
+function lightSteps() {
+  let at = 0; stages.forEach((s, i) => { if (s.getBoundingClientRect().top < innerHeight * .45) at = i; });
+  $$('#steps a').forEach((a, i) => wide.matches && i === at ? a.setAttribute('aria-current', 'step') : a.removeAttribute('aria-current'));
+  $$('#mock>div').forEach(d => d.classList.toggle('lit', !wide.matches || d.dataset.s <= at));
+}
+addEventListener('scroll', lightSteps, { passive: true }); addEventListener('resize', lightSteps); lightSteps();
 
 /* ---------- goals ---------- */
 $('#tabs').innerHTML = GOALS.map((g, i) => `<button type="button" role="tab" id="goal-${i}" aria-controls="pane">${g[0]}</button>`).join('');
